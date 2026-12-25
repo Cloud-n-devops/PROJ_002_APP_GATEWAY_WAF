@@ -13,7 +13,7 @@ resource "azurerm_service_plan" "plan" {
   location            = var.location
   resource_group_name = var.resource_group_name
   os_type             = "Linux"
-  sku_name            = "P1v2" # Required for Private Link
+  sku_name            = "P0v3" # Required for Private Link
   worker_count        = 2      # Minimum instance count for HA
 }
 

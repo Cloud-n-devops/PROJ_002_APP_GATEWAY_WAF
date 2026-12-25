@@ -48,6 +48,11 @@ resource "azurerm_private_endpoint" "pe" {
     is_manual_connection           = false
     subresource_names              = ["sites"]
   }
+  # Automatically creates and maintains the Private DNS A records in privatelink.azurewebsites.net
+  private_dns_zone_group {
+    name                 = "pdnszg-webapp-${var.project_name}"
+    private_dns_zone_ids = [module.networking.azurerm_private_dns_zone_id]
+  }
 }
 
 

@@ -43,11 +43,12 @@ resource "azurerm_private_dns_zone_virtual_network_link" "vnet_link" {
   virtual_network_id    = azurerm_virtual_network.vnet.id
 }
 
-# Create the A Record to map the App Name to the Private IP
-resource "azurerm_private_dns_a_record" "app_service_a_record" {
-  name                = var.webapp_name # Your app name
-  zone_name           = azurerm_private_dns_zone.app_service_zone.name
-  resource_group_name = var.resource_group_name
-  ttl                 = 300
-  records             = var.pdnsz_record_private_ip_address
-}
+# Replaced bu automatic record creation in the Private Endpoint resource block. This is a more efficient way to manage DNS records for private endpoints.
+# # Create the A Record to map the App Name to the Private IP
+# resource "azurerm_private_dns_a_record" "app_service_a_record" {
+#   name                = var.webapp_name # Your app name
+#   zone_name           = azurerm_private_dns_zone.app_service_zone.name
+#   resource_group_name = var.resource_group_name
+#   ttl                 = 300
+#   records             = var.pdnsz_record_private_ip_address
+# }
